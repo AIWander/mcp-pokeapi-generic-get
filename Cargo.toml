@@ -1,13 +1,13 @@
 [package]
-name = "${API_NAME_UNDERSCORE}"
+name = "pokeapi_generic_get"
 version = "0.1.0"
 edition = "2021"
-description = "${API_DESCRIPTION}"
+description = "Generic GET for any resource under /api/v2/, e.g., pokemon/ditto or type/3."
 license = "MIT"
-repository = "https://github.com/AIWander/mcp-${API_NAME_DASH}"
+repository = "https://github.com/AIWander/mcp-pokeapi-generic-get"
 
 [[bin]]
-name = "${API_NAME_DASH}"
+name = "pokeapi-generic-get"
 path = "src/main.rs"
 
 [dependencies]

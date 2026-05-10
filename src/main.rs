@@ -1,4 +1,4 @@
-//! ${API_NAME} â€” graduated MCP server from a workflow-stored API pattern
+//! pokeapi_generic_get â€” graduated MCP server from a workflow-stored API pattern
 //!
 //! Generated from workflow:api_graduate. Single tool, statically wired
 //! to one upstream HTTP API. Credentials read from environment at call time
@@ -18,13 +18,13 @@ use serde::{Deserialize, Serialize};
 // â”€â”€â”€ PATTERN-DERIVED CONSTANTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Filled in by workflow:api_graduate at scaffold time.
 
-const API_NAME: &str = "${API_NAME}";
-const API_DESCRIPTION: &str = "${API_DESCRIPTION}";
-const URL_PATTERN: &str = "${URL_PATTERN}";
-const METHOD: &str = "${METHOD}";
-const CRED_ENV_VAR: &str = "${CRED_ENV_VAR_NAME}"; // empty string = no auth required
-const CRED_HEADER: &str = "${CRED_HEADER}";
-const CRED_PREFIX: &str = "${CRED_PREFIX}";
+const API_NAME: &str = "pokeapi_generic_get";
+const API_DESCRIPTION: &str = "Generic GET for any resource under /api/v2/, e.g., pokemon/ditto or type/3.";
+const URL_PATTERN: &str = "https://pokeapi.co/api/v2/{path}";
+const METHOD: &str = "GET";
+const CRED_ENV_VAR: &str = ""; // empty string = no auth required
+const CRED_HEADER: &str = "";
+const CRED_PREFIX: &str = "";
 
 // â”€â”€â”€ INPUT SCHEMA (derived from URL placeholders + body template) â”€â”€â”€â”€
 // schemars generates the JSON schema; rmcp surfaces it via list_tools.
@@ -32,7 +32,7 @@ const CRED_PREFIX: &str = "${CRED_PREFIX}";
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct CallArgs {
-    ${INPUT_FIELDS}
+        pub path: String,
 }
 
 // â”€â”€â”€ HANDLER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -59,7 +59,7 @@ impl ApiTool {
         }
     }
 
-    #[tool(name = "${API_NAME}", description = "${API_DESCRIPTION}")]
+    #[tool(name = "pokeapi_generic_get", description = "Generic GET for any resource under /api/v2/, e.g., pokemon/ditto or type/3.")]
     pub async fn call_tool(
         &self,
         params: Parameters<CallArgs>,
@@ -67,7 +67,7 @@ impl ApiTool {
         let args = params.0;
 
         // Build URL by substituting placeholders from args.
-        let url = ${URL_BUILDER_EXPR};
+        let url = "https://pokeapi.co/api/v2/{path}".to_string().replace("{path}", &args.path);
 
         // Build request.
         let mut req = self.http.request(
@@ -87,7 +87,7 @@ impl ApiTool {
         }
 
         // (body-builder: generated only if the API has a body template)
-        ${BODY_BUILDER}
+        
 
         // Dispatch and pass through.
         let resp = req.send().await.map_err(|e| {
